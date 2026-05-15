@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Topology - D3 Tree</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #1a1a2e; }
+        #tree-container { width: 100%; height: 100vh; }
+        .node circle {
+            fill: #00d9ff;
+            stroke: #fff;
+            stroke-width: 3px;
+            cursor: pointer;
+        }
+        .node.offline circle { fill: #f44336; }
+        .node.online circle { fill: #4caf50; }
+        .node text { font: 12px sans-serif; fill: #fff; }
+        .link { fill: none; stroke: #00d9ff; stroke-width: 2px; opacity: 0.6; }
+        .tooltip {
+            position: absolute;
+            background: #16213e;
+            border: 2px solid #00d9ff;
+            border-radius: 8px;
+            padding: 10px;
+            color: #fff;
+            pointer-events: none;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div id="tree-container"></div>
+    <div class="tooltip" id="tooltip"></div>
+    
+    <script>
+        const topologyData = {{ topology_data|safe }};
+        
+        // D3.js tree visualization code here
+        // (Implementation details in next section)
+    </script>
+</body>
+</html>

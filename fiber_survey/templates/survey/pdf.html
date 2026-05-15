@@ -1,0 +1,17 @@
+<h2>Fiber Survey Report</h2>
+
+<p><strong>Date:</strong> {{ survey.date }}</p>
+<p><strong>Zone:</strong> {{ survey.zone }}</p>
+<p><strong>LCO:</strong> {{ survey.lco_name }}</p>
+<p><strong>Location:</strong> {{ survey.lco_location }}</p>
+
+<h3>Technical Details</h3>
+<p>Active Connection: {{ survey.active_connection_details }}</p>
+<p>Existing ISP: {{ survey.existing_mso_isp }}</p>
+
+<h3>Feasibility</h3>
+<p>Feasible Hub: {{ survey.feasible_hub }}</p>
+<p>Connection Possible: {{ survey.connection_possibility }}</p>
+
+<h3>CAPEX</h3>
+<p>{{ survey.capex }}</p>

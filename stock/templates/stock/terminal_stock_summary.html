@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ terminal.location_name }} – Stock Summary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg: #f4f5fb;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --primary-soft: #e0ecff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 10px;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #e0ecff, #f9fafb);
+            color: var(--text-main);
+        }
+        .page { max-width: 1000px; margin: 0 auto; }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow:
+                0 18px 45px rgba(15, 23, 42, 0.08),
+                0 1px 3px rgba(15, 23, 42, 0.06);
+            padding: 20px 24px 24px;
+        }
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+        .title-block h1 {
+            margin: 0;
+            font-size: 1.4rem;
+        }
+        .title-block p {
+            margin: 4px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary-soft);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-soft);
+        }
+
+        .table-wrapper {
+            border-radius: calc(var(--radius) - 2px);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #fff;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        thead {
+            background: #f9fafb;
+        }
+        thead th {
+            text-align: left;
+            padding: 8px 10px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        tbody tr:nth-child(even) { background: #f9fafb; }
+        tbody tr:hover { background: #eef2ff; }
+        td {
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        .muted {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            body { padding: 16px; }
+            .card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <div class="header">
+            <div class="title-block">
+                <h1>Stock Summary – {{ terminal.location_name }}</h1>
+                <p>Supervisor: {{ terminal.supervisor_name }}</p>
+            </div>
+            <div>
+                <a href="{% url 'terminal_list' %}" class="btn btn-secondary">
+                    Terminals
+                </a>
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Material Name</th>
+                    <th>Code</th>
+                    <th>Unit</th>
+                    <th>Received</th>
+                    <th>Issued</th>
+                    <th>Balance</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for row in summary %}
+                    {% with in=row.received_qty out=row.issued_qty %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ row.item__material_name }}</td>
+                            <td><span class="muted">{{ row.item__material_code }}</span></td>
+                            <td>{{ row.unit }}</td>
+                            <td>{{ in|default:"0" }}</td>
+                            <td>{{ out|default:"0" }}</td>
+                            <td>
+                                {% with r=in|default:0 i=out|default:0 %}
+                                    {{ r|floatformat:3|add:"-"|add:i }}
+                                {% endwith %}
+                            </td>
+                        </tr>
+                    {% endwith %}
+                {% empty %}
+                    <tr>
+                        <td colspan="7" class="muted" style="text-align:center; padding:16px;">
+                            No movements recorded for this terminal yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

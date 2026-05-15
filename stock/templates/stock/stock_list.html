@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Stock List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        :root {
+            --bg: #f4f5fb;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --primary-soft: #e0ecff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --danger: #f97373;
+            --radius: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                sans-serif;
+            background: radial-gradient(circle at top left, #e0ecff, #f9fafb);
+            color: var(--text-main);
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow:
+                0 18px 45px rgba(15, 23, 42, 0.08),
+                0 1px 3px rgba(15, 23, 42, 0.06);
+            padding: 20px 24px 24px;
+        }
+
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .title-block h1 {
+            font-size: 1.5rem;
+            margin: 0;
+            letter-spacing: 0.02em;
+        }
+
+        .title-block p {
+            margin: 4px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.45);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.35);
+        }
+
+        .btn-primary span.icon {
+            font-size: 1rem;
+        }
+
+        .table-wrapper {
+            border-radius: calc(var(--radius) - 2px);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            background: #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: #f9fafb;
+        }
+
+        thead th {
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        tbody tr {
+            transition: background 0.12s ease;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+
+        tbody tr:hover {
+            background: #eef2ff;
+        }
+
+        td {
+            padding: 9px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td:first-child {
+            font-weight: 500;
+            color: var(--text-muted);
+            width: 70px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .chip-type-consumable {
+            background: #ecfdf3;
+            color: #166534;
+        }
+
+        .chip-type-asset {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .chip-unit {
+            background: var(--primary-soft);
+            color: #1d4ed8;
+        }
+
+        .empty-state {
+            padding: 24px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .empty-state h2 {
+            margin: 0 0 8px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .empty-state p {
+            margin: 0 0 16px;
+            font-size: 0.9rem;
+        }
+
+        .empty-state .btn-primary {
+            box-shadow: none;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+            .card {
+                padding: 16px;
+            }
+            thead {
+                display: none;
+            }
+            table, tbody, tr, td {
+                display: block;
+                width: 100%;
+            }
+            tbody tr {
+                margin-bottom: 10px;
+                border-bottom: 1px solid var(--border);
+            }
+            td {
+                border-bottom: none;
+                padding: 6px 12px;
+            }
+            td:first-child {
+                width: auto;
+            }
+            td::before {
+                content: attr(data-label);
+                display: block;
+                font-size: 0.75rem;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+                color: var(--text-muted);
+                margin-bottom: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="card">
+        <div class="header">
+            <div class="title-block">
+                <h1>Stock Inventory</h1>
+                <p>Overview of all materials and their types/units.</p>
+            </div>
+        
+            <div style="display:flex; gap:10px;">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </a>
+        
+                <a href="{% url 'add_stock_item' %}" class="btn btn-primary">
+                    <span class="icon">＋</span>
+                    <span>Add New Item</span>
+                </a>
+            </div>
+        </div>
+        
+
+        {% if items %}
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Material Name</th>
+                        <th>Material Code</th>
+                        <th>Type</th>
+                        <th>Unit</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for item in itemz %}
+                        <tr>
+                            <td data-label="Sl No">{{ forloop.counter }}</td>
+                            <td data-label="Material Name">{{ item.material_name }}</td>
+                            <td data-label="Material Code">{{ item.material_code }}</td>
+                            <td data-label="Material Type">
+                                {% if item.material_type == "Consumable" %}
+                                    <span class="chip chip-type-consumable">{{ item.material_type }}</span>
+                                {% else %}
+                                    <span class="chip chip-type-asset">{{ item.material_type }}</span>
+                                {% endif %}
+                            </td>
+                            <td data-label="Unit Pattern">
+                                <span class="chip chip-unit">{{ item.unit_pattern }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="table-wrapper">
+                <div class="empty-state">
+                    <h2>No items in stock yet</h2>
+                    <p>Start by adding your first material to the inventory.</p>
+                    <a href="{% url 'add_stock_item' %}" class="btn btn-primary">
+                        <span class="icon">＋</span>
+                        <span>Add Item</span>
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

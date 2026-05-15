@@ -1,0 +1,1202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Topology - Device Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1229 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+
+        /* Dimmed parent when children match but parent doesn't */
+.device-node.dimmed {
+    opacity: 0.5;
+    border-style: dashed;
+}
+
+.device-node.dimmed:hover {
+    opacity: 0.8;
+}
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(0, 217, 255, 0.1);
+            border-top-color: #00d9ff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e2749 0%, #1a1f3a 100%);
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(42, 53, 85, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00d9ff, #00ff88, #00d9ff);
+            background-size: 200% 100%;
+            animation: gradient-flow 3s linear infinite;
+        }
+
+        @keyframes gradient-flow {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 1.6em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .refresh-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 217, 255, 0.2);
+        }
+
+        .refresh-btn {
+            background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+            color: #0a0e27;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        .refresh-btn.refreshing .icon {
+            animation: rotate 1s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .auto-refresh-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8899aa;
+            font-size: 0.85em;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: all 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 22px;
+        }
+
+        .countdown-timer {
+            font-size: 0.75em;
+            color: #00d9ff;
+            font-weight: 600;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .last-update {
+            color: #666;
+            font-size: 0.75em;
+        }
+
+    /* Stats Grid - Compact/Slim Version */
+.stats-grid {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    background: rgba(15, 52, 96, 0.3);
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(42, 53, 85, 0.5);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.stat-card.active {
+    border-color: currentColor;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.15);
+}
+
+.stat-card .icon-wrapper {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9em;
+    flex-shrink: 0;
+}
+
+.stat-card.total .icon-wrapper { background: rgba(0, 217, 255, 0.15); }
+.stat-card.online .icon-wrapper { background: rgba(76, 175, 80, 0.15); }
+.stat-card.offline .icon-wrapper { background: rgba(244, 67, 54, 0.15); }
+.stat-card.alerts .icon-wrapper { background: rgba(255, 152, 0, 0.15); }
+
+.stat-card .stat-content {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-width: 0;
+}
+
+.stat-card .number {
+    font-size: 1.4em;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stat-card .label {
+    color: #8899aa;
+    font-size: 0.7em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stat-card.online .number { color: #4caf50; }
+.stat-card.offline .number { color: #f44336; }
+.stat-card.alerts .number { color: #ff9800; }
+.stat-card.total .number { color: #00d9ff; }
+
+/* Alert breakdown tooltip */
+.alert-breakdown {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1e2749;
+    border: 1px solid #ff9800;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 0.7em;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+    z-index: 100;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.stat-card.alerts:hover .alert-breakdown {
+    opacity: 1;
+    visibility: visible;
+    bottom: calc(100% + 8px);
+}
+
+.alert-breakdown::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #ff9800;
+}
+
+.alert-breakdown-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 2px 0;
+}
+
+.alert-breakdown-item .label {
+    color: #8899aa;
+}
+
+.alert-breakdown-item .value {
+    color: #ff9800;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .stats-grid {
+        flex-wrap: wrap;
+    }
+    .stat-card {
+        flex: 1 1 calc(50% - 4px);
+    }
+}
+
+@media (max-width: 480px) {
+    .stat-card {
+        flex: 1 1 100%;
+    }
+}
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #1e2749 0%, #1a1f3a 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(42, 53, 85, 0.5);
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            color: #8899aa;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            color: #8899aa;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-btn:hover {
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+        }
+
+        .filter-btn.active {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .filter-btn.active[data-filter="all"] {
+            background: rgba(0, 217, 255, 0.2);
+            border-color: #00d9ff;
+        }
+
+        .filter-btn.active[data-filter="online"] {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: #4caf50;
+        }
+
+        .filter-btn.active[data-filter="offline"] {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: #f44336;
+        }
+
+        .filter-btn.active[data-filter="alerts"] {
+            background: rgba(255, 152, 0, 0.2);
+            border-color: #ff9800;
+        }
+
+        .filter-btn .count {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+
+        .search-box {
+            margin-left: auto;
+            position: relative;
+        }
+
+        .search-box input {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 15px 8px 38px;
+            color: #fff;
+            font-size: 0.85em;
+            width: 220px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #00d9ff;
+            width: 280px;
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        /* Topology Container */
+        .topology-container {
+            background: linear-gradient(180deg, #0f1629 0%, #0a0e27 100%);
+            padding: 30px;
+            border-radius: 16px;
+            min-height: 500px;
+            border: 1px solid rgba(42, 53, 85, 0.5);
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #666;
+            padding: 50px;
+        }
+
+        .empty-state .icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        /* Device Rack */
+        .device-rack {
+            position: relative;
+            margin: 12px 0;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .device-node {
+            background: linear-gradient(180deg, #1e2749 0%, #161b33 100%);
+            border: 2px solid #00d9ff;
+            border-left: 5px solid #00d9ff;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin: 8px 0;
+            min-height: 70px;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 700px;
+        }
+
+        .device-node:hover {
+            transform: translateX(8px);
+            box-shadow: 0 8px 30px rgba(0,217,255,0.25);
+        }
+
+        .device-node.offline {
+            border-color: #f44336;
+            border-left-color: #f44336;
+        }
+
+        .device-node.has-alerts {
+            animation: pulse-alert 2s infinite;
+        }
+
+        .device-node.has-port-alerts {
+            border-color: #ff9800;
+        }
+
+        @keyframes pulse-alert {
+            0%, 100% { box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 4px 30px rgba(255,152,0,0.5); }
+        }
+
+        .device-row-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .device-row-bottom {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 8px;
+            margin-top: 8px;
+            border-top: 1px solid rgba(0, 217, 255, 0.1);
+        }
+
+        .device-led {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .device-led.online {
+            background: #4caf50;
+            color: #4caf50;
+        }
+
+        .device-led.offline {
+            background: #f44336;
+            color: #f44336;
+        }
+
+        .device-led.unknown {
+            background: #757575;
+            color: #757575;
+        }
+
+        .device-name {
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #fff;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .device-type-badge {
+            padding: 3px 10px;
+            background: rgba(255, 107, 157, 0.15);
+            border: 1px solid rgba(255, 107, 157, 0.5);
+            border-radius: 20px;
+            font-size: 0.65em;
+            color: #ff6b9d;
+            text-transform: uppercase;
+        }
+
+        .device-ip {
+            font-size: 0.75em;
+            color: #8899aa;
+            font-family: 'Consolas', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .device-ping {
+            font-size: 0.7em;
+            color: #8899aa;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .ping-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse-ping 1.5s infinite;
+        }
+
+        .ping-indicator.good { background: #4caf50; box-shadow: 0 0 8px #4caf50; }
+        .ping-indicator.medium { background: #ff9800; box-shadow: 0 0 8px #ff9800; }
+        .ping-indicator.bad { background: #f44336; box-shadow: 0 0 8px #f44336; }
+
+        @keyframes pulse-ping {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Ports */
+        .ports-label {
+            font-size: 0.7em;
+            color: #556;
+            text-transform: uppercase;
+        }
+
+        .ports-list {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .port-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 4px 10px;
+            border-radius: 6px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            transition: all 0.2s;
+        }
+
+        .port-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .port-item.unhealthy {
+            border-color: rgba(244, 67, 54, 0.5);
+            background: rgba(244, 67, 54, 0.1);
+        }
+
+        .port-led {
+            width: 4px;
+            height: 16px;
+            border-radius: 2px;
+            background: #4caf50;
+            box-shadow: 0 0 8px rgba(76, 175, 80, 0.6);
+        }
+
+        .port-led.unhealthy {
+            background: #f44336;
+            box-shadow: 0 0 10px rgba(244, 67, 54, 0.8);
+            animation: blink-error 0.8s infinite;
+        }
+
+        @keyframes blink-error {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .port-info {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.7em;
+        }
+
+        .port-number { color: #8899aa; font-weight: 600; }
+        .port-separator { color: #444; }
+        .port-value { color: #4caf50; font-weight: 700; font-family: monospace; }
+        .port-item.unhealthy .port-value { color: #f44336; }
+
+        /* Alert Indicators */
+        .alert-indicator {
+            position: absolute;
+            top: -10px;
+            background: linear-gradient(135deg, #ff9800, #f57c00);
+            color: #fff;
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-size: 0.65em;
+            font-weight: 700;
+            box-shadow: 0 3px 15px rgba(255, 152, 0, 0.5);
+            animation: bounce 1.5s infinite;
+        }
+
+        .alert-indicator.device-alert {
+            right: 12px;
+        }
+
+        .alert-indicator.port-alert {
+            right: auto;
+            left: 12px;
+            background: linear-gradient(135deg, #f44336, #c62828);
+            box-shadow: 0 3px 15px rgba(244, 67, 54, 0.5);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Fiber Connector */
+        .fiber-connector {
+            margin: 4px 0 4px 50px;
+        }
+
+        .fiber-line {
+            width: 4px;
+            height: 25px;
+            background: linear-gradient(180deg, rgba(0, 217, 255, 0.9) 0%, rgba(0, 217, 255, 0.4) 50%, rgba(0, 217, 255, 0.9) 100%);
+            margin-left: 25px;
+            border-radius: 2px;
+            animation: fiber-glow 2s infinite;
+        }
+
+        @keyframes fiber-glow {
+            0%, 100% { box-shadow: 0 0 12px rgba(0, 217, 255, 0.6); }
+            50% { box-shadow: 0 0 20px rgba(0, 217, 255, 0.9); }
+        }
+
+        .children-container {
+            margin-left: 50px;
+            border-left: 2px solid rgba(0, 217, 255, 0.15);
+            padding-left: 25px;
+        }
+
+        /* Connection Status */
+        .connection-status {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #1e2749, #1a1f3a);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            font-size: 0.8em;
+        }
+
+        .connection-status .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #4caf50;
+            box-shadow: 0 0 10px #4caf50;
+            animation: pulse-status 2s infinite;
+        }
+
+        .connection-status.disconnected .dot {
+            background: #f44336;
+            box-shadow: 0 0 10px #f44336;
+        }
+
+        @keyframes pulse-status {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: linear-gradient(135deg, #1e2749, #1a1f3a);
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .toast.success { border-color: #4caf50; }
+        .toast.error { border-color: #f44336; }
+        .toast.warning { border-color: #ff9800; }
+
+        .toast .title { font-weight: 600; }
+        .toast .subtitle { font-size: 0.85em; color: #8899aa; }
+        .toast .close { background: none; border: none; color: #666; cursor: pointer; font-size: 1.2em; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .device-node { max-width: 100%; }
+            .search-box { width: 100%; margin-left: 0; margin-top: 10px; }
+            .search-box input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-overlay" id="loadingOverlay"><div class="loading-spinner"></div></div>
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="header-top">
+            <h1><span class="icon">🌐</span> Network Topology Monitor</h1>
+            <div class="header-controls">
+                <div class="refresh-info">
+                    <button class="refresh-btn" id="refreshBtn" onclick="refreshTopology()">
+                        <span class="icon">🔄</span> Refresh
+                    </button>
+                    <div class="auto-refresh-toggle">
+                        <span>Auto</span>
+                        <div class="toggle-switch active" id="autoRefreshToggle" onclick="toggleAutoRefresh()"></div>
+                        <span class="countdown-timer" id="countdownTimer">10</span>
+                    </div>
+                </div>
+                <span class="last-update" id="lastUpdate">Just now</span>
+            </div>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card total active" onclick="filterDevices('all')" data-filter="all">
+                <div class="icon-wrapper">📊</div>
+                <div class="stat-content">
+                    <div class="number" id="statTotal">{{ stats.total }}</div>
+                    <div class="label">All</div>
+                </div>
+            </div>
+            <div class="stat-card online" onclick="filterDevices('online')" data-filter="online">
+                <div class="icon-wrapper">✅</div>
+                <div class="stat-content">
+                    <div class="number" id="statOnline">{{ stats.online }}</div>
+                    <div class="label">Online</div>
+                </div>
+            </div>
+            <div class="stat-card offline" onclick="filterDevices('offline')" data-filter="offline">
+                <div class="icon-wrapper">❌</div>
+                <div class="stat-content">
+                    <div class="number" id="statOffline">{{ stats.offline }}</div>
+                    <div class="label">Offline</div>
+                </div>
+            </div>
+            <div class="stat-card alerts" onclick="filterDevices('alerts')" data-filter="alerts">
+                <div class="icon-wrapper">⚠️</div>
+                <div class="stat-content">
+                    <div class="number" id="statAlerts">{{ stats.with_alerts }}</div>
+                    <div class="label">Alerts</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <span class="filter-label">Filter:</span>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all" onclick="filterDevices('all')">
+                <span>📊</span> All <span class="count" id="filterCountAll">{{ stats.total }}</span>
+            </button>
+            <button class="filter-btn" data-filter="online" onclick="filterDevices('online')">
+                <span>🟢</span> Online <span class="count" id="filterCountOnline">{{ stats.online }}</span>
+            </button>
+            <button class="filter-btn" data-filter="offline" onclick="filterDevices('offline')">
+                <span>🔴</span> Offline <span class="count" id="filterCountOffline">{{ stats.offline }}</span>
+            </button>
+            <button class="filter-btn" data-filter="alerts" onclick="filterDevices('alerts')">
+                <span>⚠️</span> Alerts <span class="count" id="filterCountAlerts">{{ stats.with_alerts }}</span>
+            </button>
+        </div>
+
+        <!-- Zone Dropdown Filter -->
+        <div class="zone-filter">
+            <label for="zoneSelect">🏢 Zone:</label>
+            <select id="zoneSelect" class="zone-select" onchange="filterByZone(this.value)">
+                <option value="all">All Zones</option>
+                {% for zone in zones %}
+                <option value="{{ zone.value }}">{{ zone.label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search..." oninput="searchDevices(this.value)">
+        </div>
+    </div>
+
+    <!-- Topology Container -->
+    <div class="topology-container" id="topologyContainer">
+        {% if topology_data %}
+            {% for device in topology_data %}
+                {% include 'device_node.html' with device=device %}
+            {% endfor %}
+        {% else %}
+            <div class="empty-state">
+                <div class="icon">📡</div>
+                <div class="message">No devices found</div>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="connection-status" id="connectionStatus">
+        <div class="dot"></div>
+        <span>Connected</span>
+    </div>
+
+    <script>
+        // State
+        let autoRefreshEnabled = true;
+        let countdownValue = 10;
+        let countdownInterval = null;
+        let currentFilter = 'all';
+        let currentZone = 'all';
+        let currentSearchQuery = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            startCountdown();
+        });
+
+        // Toast
+        function showToast(type, title, subtitle = '') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `<span>${title}</span>${subtitle ? `<small style="margin-left:10px;color:#888">${subtitle}</small>` : ''}`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 4000);
+        }
+
+        // Countdown
+        function startCountdown() {
+            countdownValue = 10;
+            document.getElementById('countdownTimer').textContent = countdownValue;
+            if (countdownInterval) clearInterval(countdownInterval);
+            countdownInterval = setInterval(() => {
+                if (autoRefreshEnabled) {
+                    countdownValue--;
+                    document.getElementById('countdownTimer').textContent = countdownValue;
+                    if (countdownValue <= 0) {
+                        refreshTopology();
+                        countdownValue = 10;
+                    }
+                }
+            }, 1000);
+        }
+
+        function toggleAutoRefresh() {
+            autoRefreshEnabled = !autoRefreshEnabled;
+            document.getElementById('autoRefreshToggle').classList.toggle('active', autoRefreshEnabled);
+            showToast(autoRefreshEnabled ? 'success' : 'info', 
+                      autoRefreshEnabled ? 'Auto-refresh ON' : 'Auto-refresh OFF');
+            if (autoRefreshEnabled) startCountdown();
+        }
+
+        // Refresh with zone filter
+        function refreshTopology() {
+            const btn = document.getElementById('refreshBtn');
+            btn.classList.add('refreshing');
+            document.getElementById('loadingOverlay').classList.add('active');
+
+            // Build URL with zone parameter
+            let url = "{% url 'topology_api' %}";
+            if (currentZone && currentZone !== 'all') {
+                url += `?zone=${encodeURIComponent(currentZone)}`;
+            }
+
+            fetch(url)
+                .then(r => r.ok ? r.json() : Promise.reject('Error'))
+                .then(data => {
+                    updateTopology(data);
+                    updateZoneDropdown(data.zones);
+                    document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+                    countdownValue = 10;
+                    document.getElementById('connectionStatus').classList.remove('disconnected');
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    showToast('error', 'Refresh failed');
+                    document.getElementById('connectionStatus').classList.add('disconnected');
+                })
+                .finally(() => {
+                    btn.classList.remove('refreshing');
+                    document.getElementById('loadingOverlay').classList.remove('active');
+                });
+        }
+
+        // Update zone dropdown
+        function updateZoneDropdown(zones) {
+            const select = document.getElementById('zoneSelect');
+            const currentValue = select.value;
+            
+            // Keep current selection
+            select.innerHTML = '<option value="all">All Zones</option>';
+            if (zones) {
+                zones.forEach(zone => {
+                    const option = document.createElement('option');
+                    option.value = zone.value;
+                    option.textContent = zone.label;
+                    if (zone.value === currentValue) option.selected = true;
+                    select.appendChild(option);
+                });
+            }
+        }
+
+        // Filter by zone
+        function filterByZone(zone) {
+            currentZone = zone;
+            refreshTopology();
+        }
+
+        // Helpers
+        function hasUnhealthyPorts(device) {
+            return device.ports?.some(p => !p.is_healthy) || false;
+        }
+
+        function countUnhealthyPorts(device) {
+            return device.ports?.filter(p => !p.is_healthy).length || 0;
+        }
+
+        function deviceMatchesFilter(device, filter) {
+            const status = device.current_status.toLowerCase();
+            const hasAnyAlert = device.has_any_alert || device.alert_count > 0 || hasUnhealthyPorts(device);
+            
+            switch(filter) {
+                case 'all': return true;
+                case 'online': return status === 'online';
+                case 'offline': return status === 'offline';
+                case 'alerts': return hasAnyAlert;
+            }
+            return true;
+        }
+
+        function deviceOrChildrenMatchFilter(device, filter) {
+            if (deviceMatchesFilter(device, filter)) return true;
+            if (device.children?.length) {
+                return device.children.some(c => deviceOrChildrenMatchFilter(c, filter));
+            }
+            return false;
+        }
+
+        // Update topology
+        function updateTopology(data) {
+            document.getElementById('statTotal').textContent = data.stats.total;
+            document.getElementById('statOnline').textContent = data.stats.online;
+            document.getElementById('statOffline').textContent = data.stats.offline;
+            document.getElementById('statAlerts').textContent = data.stats.with_alerts;
+            document.getElementById('filterCountAll').textContent = data.stats.total;
+            document.getElementById('filterCountOnline').textContent = data.stats.online;
+            document.getElementById('filterCountOffline').textContent = data.stats.offline;
+            document.getElementById('filterCountAlerts').textContent = data.stats.with_alerts;
+
+            const container = document.getElementById('topologyContainer');
+            if (!data.topology.length) {
+                container.innerHTML = `<div class="empty-state"><div class="icon">📡</div><div class="message">No devices found</div></div>`;
+                return;
+            }
+            
+            container.innerHTML = data.topology.map(d => renderDeviceNode(d, currentFilter)).join('');
+            
+            if (currentSearchQuery) searchDevices(currentSearchQuery);
+        }
+
+        // Render device
+        function renderDeviceNode(device, filter = 'all') {
+            const status = device.current_status.toLowerCase();
+            const hasDeviceAlerts = device.alert_count > 0;
+            const hasPortAlerts = device.has_port_alerts || hasUnhealthyPorts(device);
+            const unhealthyCount = device.unhealthy_port_count || countUnhealthyPorts(device);
+            const hasAnyAlert = device.has_any_alert || hasDeviceAlerts || hasPortAlerts;
+            
+            const shouldShow = deviceOrChildrenMatchFilter(device, filter);
+            const thisMatches = deviceMatchesFilter(device, filter);
+            
+            let classes = [status];
+            if (hasDeviceAlerts) classes.push('has-alerts');
+            if (hasPortAlerts) classes.push('has-port-alerts');
+            if (!thisMatches && shouldShow) classes.push('dimmed');
+            
+            const displayStyle = shouldShow ? '' : 'display: none;';
+            
+            return `
+                <div class="device-rack" 
+                     style="${displayStyle}"
+                     data-status="${status}" 
+                     data-zone="${device.network_zone || ''}"
+                     data-has-any-alert="${hasAnyAlert}"
+                     data-name="${device.name.toLowerCase()}"
+                     data-ip="${device.ip_address}">
+                    <div class="device-node ${classes.join(' ')}">
+                        ${hasDeviceAlerts ? `<div class="alert-indicator device-alert">⚠ ${device.alert_count}</div>` : ''}
+                        ${hasPortAlerts ? `<div class="alert-indicator port-alert">🔌 ${unhealthyCount}</div>` : ''}
+                        <div class="device-row-top">
+                            <div class="device-led ${status}"></div>
+                            <div class="device-name">${device.name}</div>
+                            <div class="device-type-badge">${getDeviceIcon(device.device_type)} ${device.device_type.toUpperCase()}</div>
+                            ${device.network_zone ? `<div class="device-zone-badge">📍 ${device.network_zone_display || device.network_zone}</div>` : ''}
+                            <div class="device-ip">${device.ip_address}</div>
+                            ${device.last_ping_ms ? `<div class="device-ping"><span class="ping-indicator ${getPingClass(device.last_ping_ms)}"></span>${device.last_ping_ms.toFixed(0)}ms</div>` : ''}
+                        </div>
+                        ${device.ports?.length ? `
+                        <div class="device-row-bottom">
+                            <span class="ports-label">Ports:</span>
+                            <div class="ports-list">
+                                ${device.ports.map(p => `
+                                    <div class="port-item ${p.is_healthy ? '' : 'unhealthy'}">
+                                        <div class="port-led ${p.is_healthy ? '' : 'unhealthy'}"></div>
+                                        <div class="port-info">
+                                            <span class="port-number">P${p.port_number}</span>:
+                                            <span class="port-value">${p.current_level !== null ? p.current_level.toFixed(1) : 'N/A'}</span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>` : ''}
+                    </div>
+                    ${device.children?.length ? `
+                        <div class="fiber-connector"><div class="fiber-line"></div></div>
+                        <div class="children-container">${device.children.map(c => renderDeviceNode(c, filter)).join('')}</div>
+                    ` : ''}
+                </div>`;
+        }
+
+        function getDeviceIcon(type) {
+            const icons = { router: '🔀', switch: '🔌', server: '🖥️', olt: '📡', ont: '📶', ap: '📻', firewall: '🛡️' };
+            return icons[type?.toLowerCase()] || '📟';
+        }
+
+        function getPingClass(ping) {
+            if (ping < 50) return 'good';
+            if (ping < 100) return 'medium';
+            return 'bad';
+        }
+
+        // Filter devices
+        function filterDevices(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.stat-card, .filter-btn').forEach(el => {
+                el.classList.toggle('active', el.dataset.filter === filter);
+            });
+            refreshTopology();
+        }
+
+        // Search
+        function searchDevices(query) {
+            currentSearchQuery = query.toLowerCase().trim();
+            document.querySelectorAll('.device-rack').forEach(d => {
+                if (!currentSearchQuery) {
+                    d.style.display = '';
+                    return;
+                }
+                const name = d.dataset.name || '';
+                const ip = d.dataset.ip || '';
+                const zone = d.dataset.zone || '';
+                const matches = name.includes(currentSearchQuery) || 
+                               ip.includes(currentSearchQuery) || 
+                               zone.includes(currentSearchQuery);
+                d.style.display = matches ? '' : 'none';
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', e => {
+            if (e.key === 'r' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); refreshTopology(); }
+            if (e.key === 'Escape') { document.getElementById('searchInput').value = ''; searchDevices(''); }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "admin/change_form.html" %}
+{% load i18n admin_urls %}
+
+{% block object-tools-items %}
+    {% if change and not is_popup %}
+        <li>
+            <a href="{% url 'admin:work_order_workorder_print' original.pk %}"
+               class="historylink"
+               target="_blank">
+                Print / PDF
+            </a>
+        </li>
+    {% endif %}
+    {{ block.super }}
+{% endblock %}

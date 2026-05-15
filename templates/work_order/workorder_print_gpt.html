@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Work Order – {{ work_order.workorder_number|default:work_order }}</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 15mm;
+        }
+
+        body {
+            font-family: Cambria, "Times New Roman", serif;
+            font-size: 11px;
+            color: #111;
+            margin: 0;
+            background: #f5f5f5;
+        }
+
+        .page {
+            width: 180mm;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 6mm 8mm 8mm;
+            box-sizing: border-box;
+        }
+
+        /* --- Letterhead / company header --- */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid #000;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+        }
+
+        .company-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .company-tagline {
+            font-size: 10px;
+            font-weight: 600;
+            margin-top: 1px;
+        }
+
+        .company-address {
+            font-size: 9px;
+            margin-top: 3px;
+            line-height: 1.3;
+        }
+
+        .logo img {
+            height: 70px;
+        }
+
+        .title-row {
+            text-align: center;
+            font-weight: 700;
+            font-size: 13px;
+            margin: 6px 0 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        .meta-table td,
+        .meta-table th {
+            border: 1px solid #000;
+            padding: 2px 4px;
+            font-size: 10px;
+        }
+
+        .section-title {
+            margin-top: 10px;
+            margin-bottom: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 11px;
+            text-align: center;
+            background: #f2f2f2;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 3px 0;
+        }
+
+        .remarks-box {
+            border: 1px solid #000;
+            min-height: 40px;
+            padding: 3px 4px;
+        }
+
+        /* --- Materials table --- */
+
+        .materials-table th,
+        .materials-table td {
+            border: 1px solid #000;
+            padding: 2px 4px;
+            font-size: 10px;
+        }
+
+        .materials-table th {
+            text-align: center;
+            font-weight: 600;
+            background: #f7f7f7;
+        }
+
+        .align-right { text-align: right; }
+        .align-center { text-align: center; }
+
+        /* --- Approvals (signatures) --- */
+
+        .approvals {
+            margin-top: 10px;
+        }
+
+        .approvals-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+        .approvals-table th {
+            border: 1px solid #000;
+            padding: 3px 4px;
+            background: #f3f3f3;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .approvals-table td {
+            border: 1px solid #000;
+            padding: 6px 4px 4px;
+            height: 30px;
+            vertical-align: bottom;
+        }
+
+        .sig-line {
+            display: block;
+            border-bottom: 1px solid #000;
+            height: 14px;
+            margin-bottom: 2px;
+        }
+
+        .sig-label {
+            display: block;
+            font-size: 9px;
+            color: #555;
+            text-align: center;
+        }
+
+        .footer-row td {
+            border: 1px solid #000;
+            padding: 4px;
+            font-size: 10px;
+        }
+
+        .no-print {
+            margin: 4mm 0;
+            text-align: right;
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .page {
+                box-shadow: none;
+                padding: 0;
+                width: auto;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- On-screen button only -->
+    <div class="no-print">
+        <button onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <!-- Letterhead Header -->
+    <div class="header">
+        <div>
+            <div class="company-name">
+                {% if work_order.distributor_name == "CCPL" %}
+                    Calcutta Communication LLP
+                {% elif work_order.distributor_name == "SNL" %}
+                    SITI Networks Limited
+                {% elif work_order.distributor_name == "SNL-ORS" %}
+                    SITI Networks Limited ORS
+                {% else %}
+                    SITI Networks Limited
+                {% endif %}
+            </div>
+            <div class="company-tagline">
+                Media Siti Building, XI‑4, EP &amp; GP Block 14th Floor
+            </div>
+            <div class="company-address">
+                Salt Lake, Electronics Complex, Sector V, Bidhannagar, Kolkata – 700091
+            </div>
+        </div>
+        <div class="logo">
+            <img src="{% static 'work_order/siti_logo.png' %}" alt="Company Logo">
+        </div>
+    </div>
+
+    <div class="title-row">
+        WORK ORDER
+    </div>
+
+    <!-- Top meta info (Date, WO No etc.) -->
+    <table class="meta-table">
+        <tr>
+            <td style="width: 50%;">Date</td>
+            <td style="width: 50%;">Work Order No</td>
+        </tr>
+        <tr>
+            <td>{{ work_order.date|date:"d/m/Y" }}</td>
+            <td>{{ work_order.workorder_number|default:work_order }}</td>
+        </tr>
+    </table>
+
+    <!-- Main details table (Vendor, LCO, Area etc.) -->
+    <table class="meta-table" style="margin-top: 4px;">
+        <tr>
+            <td style="width: 25%;">Vendor Name</td>
+            <td style="width: 25%;">{{ work_order.vendor.name }}</td>
+            <td style="width: 25%;">Distributor Name</td>
+            <td style="width: 25%;">{{ work_order.get_distributor_name_display }}</td>
+        </tr>
+        <tr>
+            <td>LCOs Name</td>
+            <td>{{ work_order.lco_name }}</td>
+            <td>LCO Code</td>
+            <td>{{ work_order.lco_code }}</td>
+        </tr>
+        <tr>
+            <td>LCO Address</td>
+            <td>{{ work_order.lco_address }}</td>
+            <td>LCO Contact</td>
+            <td>{{ work_order.lco_contact }}</td>
+        </tr>
+        <tr>
+            <td>Area of Work – Start Point</td>
+            <td>{{ work_order.start_point }}</td>
+            <td>Start Lat‑Long</td>
+            <td>{{ work_order.start_lat_long }}</td>
+        </tr>
+        <tr>
+            <td>Area of Work – End Point</td>
+            <td>{{ work_order.end_point }}</td>
+            <td>End Lat‑Long</td>
+            <td>{{ work_order.end_lat_long }}</td>
+        </tr>
+        <tr>
+            <td>Sector of Work</td>
+            <td>{{ work_order.sector_of_work }}</td>
+            <td>Type of Work</td>
+            <td>{{ work_order.type_of_work }}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Remarks and observation</div>
+    <div class="remarks-box">
+        {{ work_order.remarks_and_observation }}
+    </div>
+
+    <!-- Materials section -->
+    <div class="section-title">Materials Issued and Returned</div>
+    <table class="materials-table">
+        <thead>
+        <tr>
+            <th style="width: 5%;">Sl.</th>
+            <th style="width: 45%;">Description</th>
+            <th style="width: 20%;">Quantity Issued</th>
+            <th style="width: 15%;">Rate</th>
+            <th style="width: 15%;">Amount</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for line in materials %}
+            <tr>
+                <td class="align-center">{{ forloop.counter }}</td>
+                <td>{{ line.description }}</td>
+                <td class="align-center">
+                    {{ line.quantity_issued }} {{ line.unit }}
+                </td>
+                <td class="align-right">{{ line.rate }}</td>
+                <td class="align-right">{{ line.amount }}</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5" class="align-center">No materials recorded.</td>
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="2" class="align-right"><strong>Total:</strong></td>
+            <td class="align-center"><strong>{{ total_issued }}</strong></td>
+            <td></td>
+            <td class="align-right"><strong>{{ total_amount }}</strong></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <!-- Approvals section -->
+    <div class="section-title">Approval</div>
+    <div class="approvals">
+        <table class="approvals-table">
+            <thead>
+            <tr>
+                <th>Survey &amp; Supervisor</th>
+                <th>Technical Executive</th>
+                <th>Technical Head</th>
+                <th>Marketing Head</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <span class="sig-line"></span>
+                    <span class="sig-label">Signature / Name / Date</span>
+                </td>
+                <td>
+                    <span class="sig-line"></span>
+                    <span class="sig-label">Signature / Name / Date</span>
+                </td>
+                <td>
+                    <span class="sig-line"></span>
+                    <span class="sig-label">Signature / Name / Date</span>
+                </td>
+                <td>
+                    <span class="sig-line"></span>
+                    <span class="sig-label">Signature / Name / Date</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Post Laying Details -->
+    <div class="section-title">Post Laying Details</div>
+    <table class="meta-table">
+        <tr>
+            <td style="width: 16%;">Fiber Make</td>
+            <td style="width: 18%;">{{ work_order.fiber_make }}</td>
+            <td style="width: 16%;">Fiber Code</td>
+            <td style="width: 18%;">{{ work_order.fiber_code }}</td>
+            <td style="width: 16%;">Fiber Type</td>
+            <td style="width: 16%;">{{ work_order.fiber_type }}</td>
+        </tr>
+        <tr>
+            <td>Start KM</td>
+            <td>{{ work_order.start_rudding }}</td>
+            <td>End KM</td>
+            <td>{{ work_order.end_rudding }}</td>
+            <td>Total KM</td>
+            <td>{{ work_order.total_rudding }}</td>
+        </tr>
+    </table>
+
+    <!-- Work Completion -->
+    <div class="section-title">Work Completion</div>
+    <table class="footer-row">
+        <tr>
+            <td style="width: 50%;">Work completed on: ____________________</td>
+            <td style="width: 50%;">To be signed by (Team Leader): ____________________</td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>

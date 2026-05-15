@@ -1,0 +1,59 @@
+<div class="device-rack">
+    <div class="device-node {{ device.current_status|lower }} {% if device.alert_count > 0 %}has-alerts{% endif %}" 
+         data-device-id="{{ device.id }}">
+        {% if device.alert_count > 0 %}
+            <div class="alert-indicator">⚠ {{ device.alert_count }}</div>
+        {% endif %}
+        
+        <!-- Row 1: Device Info -->
+        <div class="device-row-top">
+            <div class="device-led {{ device.current_status|lower }}"></div>
+            <div class="device-name">{{ device.name }}</div>
+            <div class="device-type-badge">{{ device.device_type }}</div>
+            <div class="device-ip">{{ device.ip_address }}</div>
+            
+            {% if device.last_ping_ms %}
+                <div class="device-ping">
+                    <span class="ping-indicator {% if device.last_ping_ms < 50 %}good{% elif device.last_ping_ms < 100 %}medium{% else %}bad{% endif %}"></span>
+                    {{ device.last_ping_ms|floatformat:0 }}ms
+                </div>
+            {% endif %}
+        </div>
+        
+        <!-- Row 2: Ports (Horizontal) -->
+        {% if device.ports %}
+        <div class="device-row-bottom">
+            <span class="ports-label">Ports:</span>
+            <div class="ports-list">
+                {% for port in device.ports %}
+                    <div class="port-item {% if not port.is_healthy %}unhealthy{% endif %}">
+                        <div class="port-led {% if not port.is_healthy %}unhealthy{% endif %}"></div>
+                        <div class="port-info">
+                            <span class="port-number">P{{ port.port_number }}</span>
+                            <span class="port-separator">:</span>
+                            <span class="port-value">
+                                {% if port.current_level is not None %}
+                                    {{ port.current_level|floatformat:1 }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if device.children %}
+        <div class="fiber-connector">
+            <div class="fiber-line"></div>
+        </div>
+        <div class="children-container">
+            {% for child in device.children %}
+                {% include 'device_node.html' with device=child %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>

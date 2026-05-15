@@ -1,0 +1,646 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Topology - Device Monitor</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      background: #0a0e27;
+      color: #eee;
+      padding: 20px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e2749 0%, #1a1f3a 100%);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      border: 1px solid #2a3555;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header h1 {
+      color: #00d9ff;
+      font-size: 1.5em;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .refresh-btn {
+      background: linear-gradient(135deg, #00d9ff 0%, #0099cc 100%);
+      color: #0a0e27;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85em;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .refresh-btn:hover {
+      background: linear-gradient(135deg, #00b8d4 0%, #007a99 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 217, 255, 0.35);
+    }
+
+    .last-update {
+      color: #8899aa;
+      font-size: 0.75em;
+      white-space: nowrap;
+    }
+
+    /* Filter pills */
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .filter-pill {
+      border: 1px solid #2a3555;
+      background: rgba(15, 52, 96, 0.35);
+      color: #cfe7ff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.75em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(0, 217, 255, 0.6);
+      box-shadow: 0 6px 18px rgba(0, 217, 255, 0.12);
+    }
+
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(0,217,255,0.25), rgba(0,153,204,0.15));
+      border-color: rgba(0, 217, 255, 0.9);
+      color: #e9fbff;
+    }
+
+    .filter-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      box-shadow: 0 0 8px currentColor;
+      display: inline-block;
+    }
+    .dot-online { background: #4caf50; color: #4caf50; }
+    .dot-offline { background: #f44336; color: #f44336; }
+    .dot-alert { background: #ff9800; color: #ff9800; }
+    .dot-all { background: #00d9ff; color: #00d9ff; }
+
+    .filter-count {
+      opacity: 0.85;
+      font-weight: 700;
+      font-family: 'Courier New', monospace;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .stat-card {
+      background: rgba(15, 52, 96, 0.4);
+      padding: 10px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid #2a3555;
+    }
+
+    .stat-card .number {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 3px;
+    }
+
+    .stat-card .label {
+      color: #8899aa;
+      font-size: 0.75em;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-card.online .number { color: #4caf50; }
+    .stat-card.offline .number { color: #f44336; }
+    .stat-card.alerts .number { color: #ff9800; }
+    .stat-card.total .number { color: #00d9ff; }
+
+    .topology-container {
+      background: #0f1629;
+      padding: 30px;
+      border-radius: 8px;
+      overflow-x: auto;
+      min-height: 500px;
+      border: 1px solid #1e2749;
+    }
+
+    /* Rack-mounted device style - TWO ROWS */
+    .device-rack { position: relative; margin: 12px 0; }
+
+    .device-node {
+      background: linear-gradient(180deg, #1e2749 0%, #161b33 100%);
+      border: 2px solid #00d9ff;
+      border-left: 4px solid #00d9ff;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin: 8px 0;
+      height: 65px;
+      position: relative;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 650px;
+    }
+
+    .device-node::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, #00d9ff 0%, #0099cc 100%);
+      box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+    }
+
+    .device-node:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 15px rgba(0,217,255,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    .device-node.offline {
+      border-color: #f44336;
+      border-left-color: #f44336;
+      opacity: 0.9;
+    }
+
+    .device-node.offline::before {
+      background: linear-gradient(180deg, #f44336 0%, #c62828 100%);
+      box-shadow: 0 0 10px rgba(244, 67, 54, 0.5);
+    }
+
+    .device-node.unknown {
+      border-color: #757575;
+      border-left-color: #757575;
+      opacity: 0.9;
+    }
+
+    .device-node.unknown::before {
+      background: #757575;
+      box-shadow: 0 0 10px rgba(117, 117, 117, 0.3);
+    }
+
+    .device-node.has-alerts { animation: pulse-alert 2s infinite; }
+
+    @keyframes pulse-alert {
+      0%, 100% {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+      }
+      50% {
+        box-shadow: 0 2px 20px rgba(255,152,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1);
+      }
+    }
+
+    .device-row-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .device-row-bottom {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(0, 217, 255, 0.15);
+    }
+
+    .device-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .device-led.online { background: #4caf50; color: #4caf50; }
+    .device-led.offline { background: #f44336; color: #f44336; }
+    .device-led.unknown { background: #757575; color: #757575; }
+
+    .device-name {
+      font-size: 0.85em;
+      font-weight: 600;
+      color: #00d9ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .device-type-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      background: rgba(255, 107, 157, 0.2);
+      border: 1px solid #ff6b9d;
+      border-radius: 3px;
+      font-size: 0.6em;
+      color: #ff6b9d;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .device-ip {
+      font-size: 0.7em;
+      color: #8899aa;
+      font-family: 'Courier New', monospace;
+      flex-shrink: 0;
+    }
+
+    .device-ping {
+      font-size: 0.65em;
+      color: #8899aa;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .ping-indicator { width: 6px; height: 6px; border-radius: 50%; animation: pulse-ping 2s infinite; }
+    .ping-indicator.good { background: #4caf50; box-shadow: 0 0 6px #4caf50; }
+    .ping-indicator.medium { background: #ff9800; box-shadow: 0 0 6px #ff9800; }
+    .ping-indicator.bad { background: #f44336; box-shadow: 0 0 6px #f44336; }
+
+    @keyframes pulse-ping { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    .ports-label {
+      font-size: 0.65em;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+    .ports-list { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .port-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid rgba(76, 175, 80, 0.3);
+      transition: all 0.2s;
+    }
+
+    .port-item:hover { background: rgba(0, 0, 0, 0.5); transform: scale(1.05); }
+
+    .port-item.unhealthy {
+      border-color: rgba(244, 67, 54, 0.5);
+      background: rgba(244, 67, 54, 0.1);
+    }
+
+    .port-led {
+      width: 4px;
+      height: 14px;
+      border-radius: 2px;
+      background: #4caf50;
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(76, 175, 80, 0.6);
+    }
+
+    .port-led.unhealthy {
+      background: #f44336;
+      box-shadow: 0 0 8px rgba(244, 67, 54, 0.8);
+      animation: blink-error 1s infinite;
+    }
+
+    @keyframes blink-error { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .port-info { display: flex; align-items: center; gap: 3px; font-size: 0.65em; line-height: 1; }
+    .port-number { color: #8899aa; font-weight: 600; }
+    .port-separator { color: #555; }
+    .port-value { color: #4caf50; font-weight: 700; font-family: 'Courier New', monospace; }
+    .port-item.unhealthy .port-value { color: #f44336; }
+
+    .alert-indicator {
+      position: absolute;
+      top: -8px;
+      right: 8px;
+      background: #ff9800;
+      color: #fff;
+      border-radius: 10px;
+      padding: 2px 6px;
+      font-size: 0.6em;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(255, 152, 0, 0.6);
+      animation: bounce 1s infinite;
+    }
+
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+    .fiber-connector { position: relative; margin: 3px 0 3px 40px; }
+
+    .fiber-line {
+      width: 3px;
+      height: 20px;
+      background: linear-gradient(180deg,
+        rgba(0, 217, 255, 0.8) 0%,
+        rgba(0, 217, 255, 0.4) 50%,
+        rgba(0, 217, 255, 0.8) 100%);
+      margin-left: 20px;
+      position: relative;
+      box-shadow: 0 0 8px rgba(0, 217, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.3);
+      animation: fiber-glow 2s infinite;
+    }
+
+    @keyframes fiber-glow {
+      0%, 100% { box-shadow: 0 0 8px rgba(0, 217, 255, 0.6), inset 0 0 4px rgba(255, 255, 255, 0.3); }
+      50% { box-shadow: 0 0 15px rgba(0, 217, 255, 0.9), inset 0 0 6px rgba(255, 255, 255, 0.5); }
+    }
+
+    .fiber-line::before, .fiber-line::after {
+      content: '';
+      position: absolute;
+      width: 8px; height: 8px;
+      background: radial-gradient(circle, #00d9ff 0%, transparent 70%);
+      border-radius: 50%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .fiber-line::before { top: -2px; box-shadow: 0 0 10px rgba(0, 217, 255, 0.8); }
+    .fiber-line::after { bottom: -2px; box-shadow: 0 0 10px rgba(0, 217, 255, 0.8); }
+
+    .children-container {
+      margin-left: 40px;
+      border-left: 2px solid rgba(0, 217, 255, 0.2);
+      padding-left: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .device-node { max-width: 100%; height: auto; padding: 10px; }
+      .device-row-top, .device-row-bottom { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="header-top">
+      <h1>Network Topology Monitor</h1>
+      <div class="header-actions">
+        <button class="refresh-btn" onclick="refreshTopology()">Refresh</button>
+        <span class="last-update" id="lastUpdate">Last updated: Just now</span>
+      </div>
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filters" id="filters">
+      <button class="filter-pill active" data-filter="all">
+        <span class="dot dot-all"></span>
+        All <span class="filter-count" id="countAll">{{ stats.total }}</span>
+      </button>
+      <button class="filter-pill" data-filter="online">
+        <span class="dot dot-online"></span>
+        Online <span class="filter-count" id="countOnline">{{ stats.online }}</span>
+      </button>
+      <button class="filter-pill" data-filter="offline">
+        <span class="dot dot-offline"></span>
+        Offline <span class="filter-count" id="countOffline">{{ stats.offline }}</span>
+      </button>
+      <button class="filter-pill" data-filter="alerts">
+        <span class="dot dot-alert"></span>
+        Alerts <span class="filter-count" id="countAlerts">{{ stats.with_alerts }}</span>
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card total">
+        <div class="number">{{ stats.total }}</div>
+        <div class="label">Total Devices</div>
+      </div>
+      <div class="stat-card online">
+        <div class="number">{{ stats.online }}</div>
+        <div class="label">Online</div>
+      </div>
+      <div class="stat-card offline">
+        <div class="number">{{ stats.offline }}</div>
+        <div class="label">Offline</div>
+      </div>
+      <div class="stat-card alerts">
+        <div class="number">{{ stats.with_alerts }}</div>
+        <div class="label">With Alerts</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="topology-container" id="topologyContainer">
+    {% for device in topology_data %}
+      {% include 'device_node.html' with device=device %}
+    {% endfor %}
+  </div>
+
+  <script>
+    let CURRENT_FILTER = 'all';
+    let LAST_DATA = null;
+
+    function refreshTopology() {
+      fetch("{% url 'topology_api' %}", { cache: "no-store" })
+        .then(response => response.json())
+        .then(data => {
+          LAST_DATA = data;
+          updateStatsAndCounts(data);
+          renderWithFilter();
+          document.getElementById('lastUpdate').textContent =
+            `Last updated: ${new Date(data.timestamp).toLocaleTimeString()}`;
+        })
+        .catch(error => console.error('Error refreshing topology:', error));
+    }
+
+    function updateStatsAndCounts(data) {
+      // Stat cards
+      document.querySelector('.stat-card.total .number').textContent = data.stats.total;
+      document.querySelector('.stat-card.online .number').textContent = data.stats.online;
+      document.querySelector('.stat-card.offline .number').textContent = data.stats.offline;
+      document.querySelector('.stat-card.alerts .number').textContent = data.stats.with_alerts;
+
+      // Filter counts (top pills)
+      document.getElementById('countAll').textContent = data.stats.total;
+      document.getElementById('countOnline').textContent = data.stats.online;
+      document.getElementById('countOffline').textContent = data.stats.offline;
+      document.getElementById('countAlerts').textContent = data.stats.with_alerts;
+    }
+
+    function renderWithFilter() {
+      if (!LAST_DATA) return;
+
+      const container = document.getElementById('topologyContainer');
+      container.innerHTML = '';
+
+      const filtered = filterTopology(LAST_DATA.topology, CURRENT_FILTER);
+      filtered.forEach(device => {
+        container.innerHTML += renderDeviceNode(device);
+      });
+    }
+
+    // Keep a parent visible if it matches OR any child matches. Prunes non-matching branches.
+    function filterTopology(devices, filter) {
+      const matches = (d) => {
+        const status = String(d.current_status || 'unknown').toLowerCase();
+        const hasAlerts = Number(d.alert_count || 0) > 0;
+
+        if (filter === 'all') return true;
+        if (filter === 'online') return status === 'online';
+        if (filter === 'offline') return status === 'offline';
+        if (filter === 'alerts') return hasAlerts;
+        return true;
+      };
+
+      const walk = (d) => {
+        const kids = Array.isArray(d.children) ? d.children : [];
+        const newKids = kids.map(walk).filter(Boolean);
+
+        if (matches(d) || newKids.length > 0) {
+          return { ...d, children: newKids };
+        }
+        return null;
+      };
+
+      return (devices || []).map(walk).filter(Boolean);
+    }
+
+    function renderDeviceNode(device) {
+      const statusClass = String(device.current_status || 'unknown').toLowerCase();
+      const hasAlerts = Number(device.alert_count || 0) > 0;
+      const ports = Array.isArray(device.ports) ? device.ports : [];
+
+      let html = `
+        <div class="device-rack">
+          <div class="device-node ${statusClass} ${hasAlerts ? 'has-alerts' : ''}"
+               data-device-id="${escapeHtml(device.id)}">
+            ${hasAlerts ? `<div class="alert-indicator">⚠ ${escapeHtml(device.alert_count)}</div>` : ''}
+
+            <div class="device-row-top">
+              <div class="device-led ${statusClass}"></div>
+              <div class="device-name">${escapeHtml(device.name || '')}</div>
+              <div class="device-type-badge">${escapeHtml(device.device_type || '')}</div>
+              <div class="device-ip">${escapeHtml(device.ip_address || '')}</div>
+
+              ${device.last_ping_ms != null ? `
+                <div class="device-ping">
+                  <span class="ping-indicator ${getPingClass(device.last_ping_ms)}"></span>
+                  ${Number(device.last_ping_ms).toFixed(0)}ms
+                </div>
+              ` : ''}
+            </div>
+
+            ${ports.length > 0 ? `
+              <div class="device-row-bottom">
+                <span class="ports-label">Ports:</span>
+                <div class="ports-list">
+                  ${ports.map(port => `
+                    <div class="port-item ${port.is_healthy ? '' : 'unhealthy'}">
+                      <div class="port-led ${port.is_healthy ? '' : 'unhealthy'}"></div>
+                      <div class="port-info">
+                        <span class="port-number">P${escapeHtml(String(port.port_number ?? ''))}</span>
+                        <span class="port-separator">:</span>
+                        <span class="port-value">${
+                          port.current_level !== null && port.current_level !== undefined
+                            ? Number(port.current_level).toFixed(1)
+                            : 'N/A'
+                        }</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+      `;
+
+      if (Array.isArray(device.children) && device.children.length > 0) {
+        html += `
+          <div class="fiber-connector"><div class="fiber-line"></div></div>
+          <div class="children-container">
+        `;
+        device.children.forEach(child => { html += renderDeviceNode(child); });
+        html += `</div>`;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function getPingClass(ping) {
+      const p = Number(ping);
+      if (p < 50) return 'good';
+      if (p < 100) return 'medium';
+      return 'bad';
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    // Filter UI clicks
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-pill');
+      if (!btn) return;
+
+      CURRENT_FILTER = btn.dataset.filter || 'all';
+
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      renderWithFilter();
+    });
+
+    // Initial load + auto refresh every 10 seconds
+    refreshTopology();
+    setInterval(refreshTopology, 10000);
+  </script>
+</body>
+</html>

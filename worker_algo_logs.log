@@ -1,0 +1,910 @@
+2026-02-09 13:24:39,740 [INFO] live_manager: 🔹 Processing Set 2
+WARNING:celery.redirected:💾 REDIS cache written for _var_e8c4ca21 (TTL 1s)
+2026-02-09 13:24:39,741 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,742 [INFO] live_manager: No Entry Required for Set 4.
+2026-02-09 13:24:39,742 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 4.
+WARNING:celery.redirected:💾 REDIS cache written for _var_9156cdea (TTL 1s)
+2026-02-09 13:24:39,743 [DEBUG] advance_engine: 📡 Expiry fetch: underlyings=['NIFTY'], segment=NSEFO (instrument_type=CE ignored for routing)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_0b9a4026
+2026-02-09 13:24:39,743 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 7a244af3-14a7-4b30-b78e-c3a771249305 saved for deployment 154
+2026-02-09 13:24:39,743 [DEBUG] advance_engine: 📦 Expiry bulk cache: 1 hit, 0 miss
+2026-02-09 13:24:39,743 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 7a244af3-14a7-4b30-b78e-c3a771249305 for deployment 154 with countdown=1s
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_00dead6c
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_7c089957
+2026-02-09 13:24:39,743 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:156
+2026-02-09 13:24:39,745 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+2026-02-09 13:24:39,745 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:4
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,746 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,746 [INFO] live_manager: ❌ No Open Positions for Set 4. Skipping Repairs & Exits.
+2026-02-09 13:24:39,746 [INFO] live_manager: 🔹 Processing Set 5
+2026-02-09 13:24:39,747 [DEBUG] advance_engine: 📡 Expiry fetch: underlyings=['NIFTY'], segment=NSEFO (instrument_type=CE ignored for routing)
+WARNING:celery.redirected:⏱️ _extract_ohlcv executed in 0.003325 seconds
+2026-02-09 13:24:39,747 [DEBUG] advance_engine: 📦 Expiry bulk cache: 1 hit, 0 miss
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_f51e9284
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_1f266966
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_157b673f
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_19bb734a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_a288dace
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_aa14f2e8
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_ca64b7b2
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_3605548b
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_4f66d549
+WARNING:celery.redirected://// get_runtime hit:orb_low
+2026-02-09 13:24:39,748 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 154: 0.1861s
+WARNING:celery.redirected:💾 REDIS cache written for _var_cffd52ca (TTL 1s)
+2026-02-09 13:24:39,749 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 154
+WARNING:celery.redirected:💾 REDIS cache written for _var_595ac9cb (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_59e98abe
+WARNING:celery.redirected:satisfied_matrix: False
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[2d7e1b32-6e64-4657-8c9f-461426bacfc1] succeeded in 0.19283697500213748s: '✅ Live Deployment 154 processed in 0.1861s and rescheduled (task 7a244af3-14a7-4b30-b78e-c3a771249305).'
+WARNING:celery.redirected:💾 REDIS cache written for _var_8e411dc2 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_f02c5a96 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_e9cb2069 (TTL 1s)
+2026-02-09 13:24:39,752 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:5
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:💾 REDIS cache written for _var_8f8e5435 (TTL 1s)
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,754 [INFO] live_manager: No Entry Required for Set 5.
+2026-02-09 13:24:39,754 [DEBUG] advance_engine: tt_Number received: 800
+2026-02-09 13:24:39,754 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 5.
+2026-02-09 13:24:39,755 [DEBUG] advance_engine: 🟢 Selected expiry for NIFTY → 2026-02-10
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.040436 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_b5120788 (TTL 1s)
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:💾 REDIS cache written for _var_86a23e0a (TTL 1s)
+2026-02-09 13:24:39,757 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:5
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,757 [DEBUG] advance_engine: 🟢 Selected expiry for NIFTY → 2026-02-10
+2026-02-09 13:24:39,758 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔒 Attempting to acquire lock for deployment 152
+2026-02-09 13:24:39,759 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_9c5ef38f
+2026-02-09 13:24:39,759 [INFO] live_manager: ❌ No Open Positions for Set 5. Skipping Repairs & Exits.
+2026-02-09 13:24:39,760 [INFO] live_manager: 🔹 Processing Set 6
+2026-02-09 13:24:39,759 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:152
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_e8c4ca21
+WARNING:celery.redirected://// get_runtime hit:trade_season
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_9156cdea
+WARNING:celery.redirected:⏱️ tt_curr_weekexpiry executed in 0.017663 seconds
+2026-02-09 13:24:39,760 [DEBUG] advance_engine: ✅ Expiry Data: 2026-02-10
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.036037 seconds
+2026-02-09 13:24:39,761 [INFO] live_manager: 📊 Processing Live Deployment 152 at latest (Stage: condition_checking)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_cffd52ca
+WARNING:celery.redirected:⏱️ tt_curr_weekexpiry executed in 0.014296 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_86a23e0a (TTL 1s)
+2026-02-09 13:24:39,761 [DEBUG] advance_engine: ✅ Instruments with strike:   exchange exchange_type segment underlying instrument_type expiry_date  strike
+0        N             D   NSEFO      NIFTY              PE  2026-02-10   25900
+2026-02-09 13:24:39,761 [DEBUG] advance_engine: ✅ Expiry Data: 2026-02-10
+2026-02-09 13:24:39,761 [INFO] live_manager: 🔍 Evaluating conditions for Deployment 152 at latest
+2026-02-09 13:24:39,761 [INFO] live_manager: 🔹 Processing Set 1
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8e411dc2
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_9c5ef38f
+WARNING:celery.redirected:💾 REDIS cache written for _var_81113bfe (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_f02c5a96
+2026-02-09 13:24:39,762 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:150:1:1
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_e9cb2069
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_e8c4ca21
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_bbda0d43
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8f8e5435
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_b5120788
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,764 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:39,764 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+2026-02-09 13:24:39,764 [DEBUG] advance_engine: ✅ tt_get_instruments returning: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_9156cdea
+WARNING:celery.redirected:💾 REDIS cache written for _var_f995c654 (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_cffd52ca
+2026-02-09 13:24:39,766 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:6
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8e411dc2
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_f02c5a96
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_e9cb2069
+2026-02-09 13:24:39,767 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:150:1:1
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8f8e5435
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_b5120788
+2026-02-09 13:24:39,768 [INFO] live_manager: No Entry Required for Set 6.
+2026-02-09 13:24:39,768 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 6.
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+2026-02-09 13:24:39,768 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:156:1:1
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,768 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,769 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+2026-02-09 13:24:39,769 [INFO] live_manager: 🔹 Processing Set 2
+2026-02-09 13:24:39,769 [DEBUG] advance_engine: ⚠️ No Redis LTP found for NIFTY
+2026-02-09 13:24:39,769 [DEBUG] advance_engine: ⚠️ No Redis LTP found for NIFTY
+2026-02-09 13:24:39,769 [DEBUG] advance_engine: 📡 Falling back to API for NIFTY
+2026-02-09 13:24:39,769 [DEBUG] advance_engine: 📡 Falling back to API for NIFTY
+2026-02-09 13:24:39,770 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:6
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,771 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:39,771 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+2026-02-09 13:24:39,772 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,772 [INFO] live_manager: ❌ No Open Positions for Set 6. Skipping Repairs & Exits.
+2026-02-09 13:24:39,772 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:153:1:1
+2026-02-09 13:24:39,772 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 159.
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,773 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:39,774 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+2026-02-09 13:24:39,775 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,776 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,775 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:156:1:1
+2026-02-09 13:24:39,776 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 159
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,777 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:153:1:1
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,778 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,779 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,779 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+2026-02-09 13:24:39,780 [INFO] live_manager: 🔹 Processing Set 2
+2026-02-09 13:24:39,780 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+2026-02-09 13:24:39,780 [INFO] live_manager: 🔹 Processing Set 2
+2026-02-09 13:24:39,780 [INFO] advance_engine: 🎯 ATM NIFTY: LTP=25905.0 (via api_future), ATM=25900
+2026-02-09 13:24:39,781 [INFO] advance_engine: 🎯 ATM NIFTY: LTP=25905.0 (via api_future), ATM=25900
+WARNING:celery.redirected:⏱️ tt_ATM executed in 0.019977 seconds
+2026-02-09 13:24:39,782 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:152
+2026-02-09 13:24:39,782 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:150
+WARNING:celery.redirected:⏱️ tt_ATM executed in 0.021414 seconds
+2026-02-09 13:24:39,792 [DEBUG] advance_engine: ✅ Instruments with strike:   exchange exchange_type segment underlying instrument_type expiry_date  strike
+0        N             D   NSEFO      NIFTY              PE  2026-02-10   25900
+2026-02-09 13:24:39,793 [WARNING] live_manager: ⚠️ No orders found for Deployment → deployment_orders:152:2:default
+WARNING:celery.redirected:💾 REDIS cache written for _var_7cb2babf (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_d436ce1d
+2026-02-09 13:24:39,795 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['DIN-ETHUSD']
+2026-02-09 13:24:39,795 [DEBUG] advance_engine: ✅ Instruments with strike:   exchange exchange_type segment underlying instrument_type expiry_date  strike
+0        N             D   NSEFO      NIFTY              PE  2026-02-10   25900
+2026-02-09 13:24:39,797 [DEBUG] advance_engine: ✅ tt_get_instruments returning: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:💾 REDIS cache written for _var_ae3eac2c (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_f995c654 (TTL 1s)
+2026-02-09 13:24:39,798 [WARNING] live_manager: ⚠️ No orders found → position:159:1:default
+2026-02-09 13:24:39,798 [DEBUG] advance_engine: ✅ tt_get_instruments returning: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange         DELTAINDIA
+exchange_type             D
+segment          DELTAINDIA
+symbol           DIN-ETHUSD
+Name: DIN-ETHUSD, dtype: object
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:💾 REDIS cache written for _var_f995c654 (TTL 1s)
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.033430 seconds
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_119cbed5
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_8b6d14f3
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_3f6986ba
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_86a23e0a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_9c5ef38f
+WARNING:celery.redirected:💾 REDIS cache written for _var_e3c17999 (TTL 1s)
+2026-02-09 13:24:39,811 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 6af4daa9-ace6-4abf-82ed-b6ff71de71b8 saved for deployment 159
+2026-02-09 13:24:39,811 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 6af4daa9-ace6-4abf-82ed-b6ff71de71b8 for deployment 159 with countdown=1s
+WARNING:celery.redirected:⏱️ _extract_ohlcv executed in 0.000165 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_714bfe6f (TTL 1s)
+2026-02-09 13:24:39,813 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 159: 0.2384s
+WARNING:celery.redirected:💾 REDIS cache written for _var_a76d63ef (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_49fd2c62 (TTL 1s)
+2026-02-09 13:24:39,814 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 159
+2026-02-09 13:24:39,815 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+WARNING:celery.redirected:💾 REDIS cache written for _var_949dc824 (TTL 1s)
+2026-02-09 13:24:39,816 [DEBUG] advance_engine: 📡 Expiry fetch: underlyings=['NIFTY'], segment=NSEFO (instrument_type=CE ignored for routing)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_cffd52ca
+2026-02-09 13:24:39,817 [DEBUG] advance_engine: 📦 Expiry bulk cache: 1 hit, 0 miss
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[8c2febde-25b0-4fb4-9dd5-87107e991c93] succeeded in 0.2463524979975773s: '✅ Live Deployment 159 processed in 0.2384s and rescheduled (task 6af4daa9-ace6-4abf-82ed-b6ff71de71b8).'
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_69080d4d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_8b6d14f3
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_3f6986ba
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_86a23e0a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_9c5ef38f
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_a76d63ef
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_949dc824
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_cffd52ca
+WARNING:celery.redirected:💾 REDIS cache written for _var_ac74aeff (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_ac74aeff (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_11f47496 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_11f47496 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_2a79849b (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_2a79849b (TTL 1s)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_db69b324
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_db69b324
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_28a467dd
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d2982a2b
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_28a467dd
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_5b6704a8
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_8b6d14f3
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_5b6704a8
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_3f6986ba
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_86a23e0a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_9c5ef38f
+WARNING:celery.redirected:💾 REDIS cache written for _var_f1b094e7 (TTL 1s)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_b5120788
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_a76d63ef
+WARNING:celery.redirected:💾 REDIS cache written for _var_f1b094e7 (TTL 1s)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_b5120788
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_949dc824
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_cffd52ca
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_ac74aeff
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_11f47496
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_2a79849b
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_db69b324
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_28a467dd
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_5b6704a8
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_f1b094e7
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_b5120788
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:39,831 [DEBUG] advance_engine: 🟢 Selected expiry for NIFTY → 2026-02-10
+2026-02-09 13:24:39,832 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:150:1:2
+2026-02-09 13:24:39,833 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:153:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,833 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:156:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:⏱️ tt_curr_weekexpiry executed in 0.017389 seconds
+2026-02-09 13:24:39,834 [DEBUG] advance_engine: ✅ Expiry Data: 2026-02-10
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.036298 seconds
+2026-02-09 13:24:39,834 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:39,834 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,835 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:39,835 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+WARNING:celery.redirected:💾 REDIS cache written for _var_6972b152 (TTL 1s)
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:⏱️ _extract_ohlcv executed in 0.000137 seconds
+2026-02-09 13:24:39,836 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:39,836 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+WARNING:celery.redirected:💾 REDIS cache written for _var_4a7b44bd (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_16654835 (TTL 1s)
+2026-02-09 13:24:39,838 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+2026-02-09 13:24:39,839 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:156:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.039900 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_e3c17999 (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_714bfe6f
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_49fd2c62
+2026-02-09 13:24:39,841 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,841 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:39,841 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 156.
+2026-02-09 13:24:39,841 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+2026-02-09 13:24:39,841 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:150:1:2
+2026-02-09 13:24:39,841 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:153:1:2
+2026-02-09 13:24:39,842 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔒 Attempting to acquire lock for deployment 151
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,842 [DEBUG] advance_engine: 📡 Expiry fetch: underlyings=['NIFTY'], segment=NSEFO (instrument_type=CE ignored for routing)
+2026-02-09 13:24:39,842 [DEBUG] advance_engine: 📦 Expiry bulk cache: 1 hit, 0 miss
+2026-02-09 13:24:39,842 [DEBUG] advance_engine: 📡 Expiry fetch: underlyings=['NIFTY'], segment=NSEFO (instrument_type=CE ignored for routing)
+2026-02-09 13:24:39,843 [DEBUG] advance_engine: 📦 Expiry bulk cache: 1 hit, 0 miss
+2026-02-09 13:24:39,844 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,845 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:39,845 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,845 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:156:1:default
+2026-02-09 13:24:39,845 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,846 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:151
+2026-02-09 13:24:39,846 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 153.
+2026-02-09 13:24:39,846 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 150.
+2026-02-09 13:24:39,846 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,846 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 156
+2026-02-09 13:24:39,846 [INFO] live_manager: 📊 Processing Live Deployment 151 at latest (Stage: condition_checking)
+2026-02-09 13:24:39,847 [DEBUG] advance_engine: ⚠️ No Redis LTP found for NIFTY
+2026-02-09 13:24:39,847 [DEBUG] advance_engine: 📡 Falling back to API for NIFTY
+2026-02-09 13:24:39,847 [INFO] live_manager: 🔍 Evaluating conditions for Deployment 151 at latest
+2026-02-09 13:24:39,849 [INFO] live_manager: 🔹 Processing Set 1
+2026-02-09 13:24:39,850 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:153:1:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,851 [DEBUG] advance_engine: 🟢 Selected expiry for NIFTY → 2026-02-10
+2026-02-09 13:24:39,851 [DEBUG] advance_engine: 🟢 Selected expiry for NIFTY → 2026-02-10
+2026-02-09 13:24:39,851 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,852 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 153
+2026-02-09 13:24:39,853 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:150:1:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,854 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,854 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 150
+WARNING:celery.redirected:⏱️ tt_curr_weekexpiry executed in 0.012080 seconds
+2026-02-09 13:24:39,854 [DEBUG] advance_engine: ✅ Expiry Data: 2026-02-10
+WARNING:celery.redirected:⏱️ tt_curr_weekexpiry executed in 0.011720 seconds
+2026-02-09 13:24:39,854 [WARNING] live_manager: ⚠️ No orders found → position:156:1:default
+2026-02-09 13:24:39,854 [DEBUG] advance_engine: ✅ Expiry Data: 2026-02-10
+2026-02-09 13:24:39,858 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 8d12de30-494b-4fb9-9ac6-70389996698d saved for deployment 156
+2026-02-09 13:24:39,858 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 8d12de30-494b-4fb9-9ac6-70389996698d for deployment 156 with countdown=1s
+2026-02-09 13:24:39,859 [WARNING] live_manager: ⚠️ No orders found → position:153:1:default
+2026-02-09 13:24:39,861 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 156: 0.2384s
+2026-02-09 13:24:39,862 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 156
+2026-02-09 13:24:39,862 [DEBUG] advance_engine: ⚠️ No Redis LTP found for NIFTY
+2026-02-09 13:24:39,862 [DEBUG] advance_engine: 📡 Falling back to API for NIFTY
+2026-02-09 13:24:39,862 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 4092c0c0-c798-4477-97da-95e663d4b0c2 saved for deployment 153
+2026-02-09 13:24:39,863 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 4092c0c0-c798-4477-97da-95e663d4b0c2 for deployment 153 with countdown=1s
+2026-02-09 13:24:39,863 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 153: 0.2893s
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[51ef3da3-6d72-417b-b44d-321f0bbb9586] succeeded in 0.24666333200002555s: '✅ Live Deployment 156 processed in 0.2384s and rescheduled (task 8d12de30-494b-4fb9-9ac6-70389996698d).'
+2026-02-09 13:24:39,864 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 153
+2026-02-09 13:24:39,866 [DEBUG] advance_engine: ⚠️ No Redis LTP found for NIFTY
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[3e378c94-dac8-47e6-89a3-b64dcee94390] succeeded in 0.29374961099529173s: '✅ Live Deployment 153 processed in 0.2893s and rescheduled (task 4092c0c0-c798-4477-97da-95e663d4b0c2).'
+2026-02-09 13:24:39,866 [DEBUG] advance_engine: 📡 Falling back to API for NIFTY
+2026-02-09 13:24:39,867 [WARNING] live_manager: ⚠️ No orders found → position:150:1:default
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[7a244af3-14a7-4b30-b78e-c3a771249305] received
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[6af4daa9-ace6-4abf-82ed-b6ff71de71b8] received
+2026-02-09 13:24:39,870 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 538dd337-e4cd-4e38-ac84-5d24769dc89e saved for deployment 150
+2026-02-09 13:24:39,871 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 538dd337-e4cd-4e38-ac84-5d24769dc89e for deployment 150 with countdown=1s
+2026-02-09 13:24:39,871 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 150: 0.3129s
+2026-02-09 13:24:39,872 [INFO] advance_engine: 🎯 ATM NIFTY: LTP=25905.0 (via api_future), ATM=25900
+2026-02-09 13:24:39,872 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 150
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[8d12de30-494b-4fb9-9ac6-70389996698d] received
+WARNING:celery.redirected:⏱️ tt_ATM executed in 0.038583 seconds
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[91020aea-d0a0-4724-95b2-e9f8bd4aa9b2] succeeded in 0.3170188669973868s: '✅ Live Deployment 150 processed in 0.3129s and rescheduled (task 538dd337-e4cd-4e38-ac84-5d24769dc89e).'
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[4092c0c0-c798-4477-97da-95e663d4b0c2] received
+2026-02-09 13:24:39,876 [INFO] advance_engine: 🎯 ATM NIFTY: LTP=25905.0 (via api_future), ATM=25900
+2026-02-09 13:24:39,876 [INFO] advance_engine: 🎯 ATM NIFTY: LTP=25905.0 (via api_future), ATM=25900
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[538dd337-e4cd-4e38-ac84-5d24769dc89e] received
+WARNING:celery.redirected:⏱️ tt_ATM executed in 0.022386 seconds
+WARNING:celery.redirected:⏱️ tt_ATM executed in 0.022795 seconds
+2026-02-09 13:24:39,881 [DEBUG] advance_engine: ✅ Instruments with strike:   exchange exchange_type segment underlying instrument_type expiry_date  strike
+0        N             D   NSEFO      NIFTY              PE  2026-02-10   25900
+2026-02-09 13:24:39,884 [DEBUG] advance_engine: ✅ tt_get_instruments returning: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+2026-02-09 13:24:39,885 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:152
+WARNING:celery.redirected:💾 REDIS cache written for _var_3fc0f2e0 (TTL 1s)
+2026-02-09 13:24:39,886 [DEBUG] advance_engine: 📊 tt_vwap_series: timeframe=5m, timestamp=None
+2026-02-09 13:24:39,886 [DEBUG] advance_engine: ✅ Instruments with strike:   exchange exchange_type segment underlying instrument_type expiry_date  strike
+0        N             D   NSEFO      NIFTY              PE  2026-02-10   25900
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+2026-02-09 13:24:39,889 [DEBUG] advance_engine: ✅ tt_get_instruments returning: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:💾 REDIS cache written for _var_3fc0f2e0 (TTL 1s)
+2026-02-09 13:24:39,890 [DEBUG] advance_engine: 📊 tt_vwap_series: timeframe=5m, timestamp=None
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.105200 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_95df6a4b (TTL 1s)
+2026-02-09 13:24:39,904 [DEBUG] advance_engine: ✅ Instruments with strike:   exchange exchange_type segment underlying instrument_type expiry_date  strike
+0        N             D   NSEFO      NIFTY              PE  2026-02-10   25900
+WARNING:celery.redirected:⏱️ _extract_ohlcv executed in 0.000208 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_8ea78f8b (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_c93e2208 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_20292c3f (TTL 1s)
+2026-02-09 13:24:39,907 [DEBUG] advance_engine: tt_Number received: 29
+WARNING:celery.redirected:💾 REDIS cache written for _var_1f9f138c (TTL 1s)
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:39,908 [DEBUG] advance_engine: ✅ tt_get_instruments returning: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:💾 REDIS cache written for _var_3fc0f2e0 (TTL 1s)
+2026-02-09 13:24:39,909 [DEBUG] advance_engine: 📊 tt_vwap_series: timeframe=2m, timestamp=None
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange                                    N
+exchange_type                               D
+segment                                 NSEFO
+instrument_type                            PE
+expiry_date                        2026-02-10
+strike                                  25900
+symbol             NIFTY 10 FEB 2026 25900 PE
+Name: NIFTY, dtype: object
+2026-02-09 13:24:39,911 [WARNING] live_manager: ⚠️ No orders found for Deployment → deployment_orders:151:1:default
+2026-02-09 13:24:39,911 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:152:2:1
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:💾 REDIS cache written for _var_779bc926 (TTL 1s)
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,913 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:39,913 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_d436ce1d
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8b6d14f3
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_3f6986ba
+2026-02-09 13:24:39,916 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:152:2:1
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,917 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,917 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_db69b324
+2026-02-09 13:24:39,918 [INFO] live_manager: 🔹 Processing Set 2
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_28a467dd
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_5b6704a8
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_86a23e0a
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_9c5ef38f
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_e8c4ca21
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_9156cdea
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_cffd52ca
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8e411dc2
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_f02c5a96
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_e9cb2069
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_8f8e5435
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_b5120788
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:39,932 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:151:1:1
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,934 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:39,935 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+2026-02-09 13:24:39,938 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:151:1:1
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,940 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,940 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+2026-02-09 13:24:39,940 [INFO] live_manager: 🔹 Processing Set 2
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_7cb2babf
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_ae3eac2c
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_95df6a4b
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_8ea78f8b
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_c93e2208
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_20292c3f
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_1f9f138c
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:39,947 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:152:2:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,949 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:39,949 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+2026-02-09 13:24:39,950 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:158
+2026-02-09 13:24:39,955 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:152:2:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,956 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,956 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:39,956 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 152.
+2026-02-09 13:24:39,959 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:152:2:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,960 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,960 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 152
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.077292 seconds
+2026-02-09 13:24:39,964 [DEBUG] advance_engine: 📊 OHLCV data shape: (1009, 7), columns: ['symbol', 'timestamp', 'open', 'high', 'low', 'close', 'volume']
+2026-02-09 13:24:39,965 [WARNING] live_manager: ⚠️ No orders found → position:152:2:default
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[6e7a13cb-571d-42ad-b8ce-4e8493174904] received
+2026-02-09 13:24:39,970 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 6e7a13cb-571d-42ad-b8ce-4e8493174904 saved for deployment 152
+2026-02-09 13:24:39,971 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 6e7a13cb-571d-42ad-b8ce-4e8493174904 for deployment 152 with countdown=1s
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.080150 seconds
+2026-02-09 13:24:39,971 [DEBUG] advance_engine: 📊 OHLCV data shape: (1009, 7), columns: ['symbol', 'timestamp', 'open', 'high', 'low', 'close', 'volume']
+2026-02-09 13:24:39,971 [DEBUG] advance_engine: 📊 VWAP sessions detected: 20 unique dates
+2026-02-09 13:24:39,972 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 152: 0.2131s
+2026-02-09 13:24:39,973 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 152
+2026-02-09 13:24:39,973 [DEBUG] advance_engine: 📊 VWAP calculated: 1009 rows, 20 sessions, range: 98.28 - 1035.62
+2026-02-09 13:24:39,974 [INFO] advance_engine: ✅ VWAP calculated: 1009 values, last=98.28
+WARNING:celery.redirected:⏱️ tt_vwap_series executed in 0.088394 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_7ac9c130 (TTL 1s)
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[f970fdfc-6cb7-42b8-aea3-dca7d446677d] succeeded in 0.21911366099811858s: '✅ Live Deployment 152 processed in 0.2131s and rescheduled (task 6e7a13cb-571d-42ad-b8ce-4e8493174904).'
+WARNING:celery.redirected:💾 REDIS cache written for _var_3c8c07b5 (TTL 1s)
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:39,979 [DEBUG] advance_engine: 📊 VWAP sessions detected: 20 unique dates
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_779bc926
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_8b6d14f3
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_3f6986ba
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_86a23e0a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_9c5ef38f
+2026-02-09 13:24:39,981 [DEBUG] advance_engine: 📊 VWAP calculated: 1009 rows, 20 sessions, range: 98.28 - 1035.62
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_a76d63ef
+2026-02-09 13:24:39,981 [INFO] advance_engine: ✅ VWAP calculated: 1009 values, last=98.28
+WARNING:celery.redirected:⏱️ tt_vwap_series executed in 0.090913 seconds
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_949dc824
+2026-02-09 13:24:39,982 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:160:1:2
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_cffd52ca
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:💾 REDIS cache written for _var_7ac9c130 (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_ac74aeff
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_3c8c07b5
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_11f47496
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_2a79849b
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_db69b324
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_28a467dd
+2026-02-09 13:24:39,983 [INFO] live_manager: No Entry Required for Set 2.
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_5b6704a8
+2026-02-09 13:24:39,983 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_f1b094e7
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_b5120788
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:39,985 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:157:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,986 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:160:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,986 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:151:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,987 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:39,987 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+2026-02-09 13:24:39,987 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,988 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:39,988 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 160.
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,988 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:39,989 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+2026-02-09 13:24:39,990 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:157:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,990 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:160:1:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,991 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,991 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,991 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:39,991 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 160
+2026-02-09 13:24:39,991 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 157.
+2026-02-09 13:24:39,992 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:151:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,993 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:39,993 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:39,993 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 151.
+2026-02-09 13:24:39,994 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:157:1:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,995 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,995 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 157
+2026-02-09 13:24:39,996 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:151:1:default
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:39,997 [WARNING] live_manager: ⚠️ No orders found → position:160:1:default
+2026-02-09 13:24:39,997 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:39,997 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 151
+2026-02-09 13:24:39,999 [WARNING] live_manager: ⚠️ No orders found → position:157:1:default
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[5ae49bad-ac30-4143-b1d5-2882785bc678] received
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.090741 seconds
+2026-02-09 13:24:40,000 [DEBUG] advance_engine: 📊 OHLCV data shape: (1913, 7), columns: ['symbol', 'timestamp', 'open', 'high', 'low', 'close', 'volume']
+2026-02-09 13:24:40,001 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 5ae49bad-ac30-4143-b1d5-2882785bc678 saved for deployment 160
+2026-02-09 13:24:40,001 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 5ae49bad-ac30-4143-b1d5-2882785bc678 for deployment 160 with countdown=1s
+2026-02-09 13:24:40,002 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task a03420f2-ccd5-4867-9c59-6f81b4e4645f saved for deployment 157
+2026-02-09 13:24:40,002 [WARNING] live_manager: ⚠️ No orders found → position:151:1:default
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[a03420f2-ccd5-4867-9c59-6f81b4e4645f] received
+2026-02-09 13:24:40,002 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 160: 0.5629s
+2026-02-09 13:24:40,002 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task a03420f2-ccd5-4867-9c59-6f81b4e4645f for deployment 157 with countdown=1s
+2026-02-09 13:24:40,002 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 160
+2026-02-09 13:24:40,003 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 157: 0.5644s
+2026-02-09 13:24:40,004 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 157
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[ab8bed52-e574-41f4-979d-3bb806295fcf] succeeded in 0.5666371240004082s: '✅ Live Deployment 160 processed in 0.5629s and rescheduled (task 5ae49bad-ac30-4143-b1d5-2882785bc678).'
+2026-02-09 13:24:40,005 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task 4fc24aee-c526-431d-9e25-77b68219fe26 saved for deployment 151
+2026-02-09 13:24:40,005 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task 4fc24aee-c526-431d-9e25-77b68219fe26 for deployment 151 with countdown=1s
+2026-02-09 13:24:40,006 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 151: 0.1636s
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[4fc24aee-c526-431d-9e25-77b68219fe26] received
+2026-02-09 13:24:40,006 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 151
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[144023e3-ef4a-4b1c-9337-43b60eb86e3b] succeeded in 0.5695527080024476s: '✅ Live Deployment 157 processed in 0.5644s and rescheduled (task a03420f2-ccd5-4867-9c59-6f81b4e4645f).'
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[9c869709-3338-499c-9f64-8316ab26bd7f] succeeded in 0.16791679600282805s: '✅ Live Deployment 151 processed in 0.1636s and rescheduled (task 4fc24aee-c526-431d-9e25-77b68219fe26).'
+2026-02-09 13:24:40,009 [DEBUG] advance_engine: 📊 VWAP sessions detected: 20 unique dates
+2026-02-09 13:24:40,012 [DEBUG] advance_engine: 📊 VWAP calculated: 1913 rows, 20 sessions, range: 98.61 - 1043.34
+2026-02-09 13:24:40,012 [INFO] advance_engine: ✅ VWAP calculated: 1913 values, last=98.61
+WARNING:celery.redirected:⏱️ tt_vwap_series executed in 0.103326 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_65ea84d4 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_1f760a69 (TTL 1s)
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,022 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:158:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,024 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:40,024 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+2026-02-09 13:24:40,026 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:158:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:40,027 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,027 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:40,027 [INFO] live_manager: 🟢 Processing Universal Conditions for Deployment 158.
+2026-02-09 13:24:40,027 [INFO] live_manager: 📥 Retrieved Position Matrix from Redis → position_matrix:158:1:default
+2026-02-09 13:24:40,027 [DEBUG] live_manager: 🗃️ Cached Matrix Data: [{"actual_underlying": "NIFTY", "symbol": "NIFTY 10 FEB 2026 25950 CE", "net_position": "0", "has_open_position": false}]
+WARNING:celery.redirected:matrix_data: [{'actual_underlying': 'NIFTY', 'symbol': 'NIFTY 10 FEB 2026 25950 CE', 'net_position': '0', 'has_open_position': False}]
+2026-02-09 13:24:40,029 [INFO] live_manager: ❌ No Open Positions. Skipping Universal Repairs & Exits.
+2026-02-09 13:24:40,029 [INFO] live_manager: 🟦 PNL Evaluation → Deployment 158
+2026-02-09 13:24:40,031 [INFO] live_manager: 📥 Retrieved Positions from Redis → position:158:1:default
+2026-02-09 13:24:40,031 [DEBUG] live_manager: 🗃️ Cached Data: [{"symbol": "NIFTY 10 FEB 2026 25950 CE", "underlying": "undefined", "actual_underlying": "NIFTY", "exchange": "N", "exchange_type": "D", "buy_quantity": 65.0, "sell_quantity": 65.0, "total_value_buy": 3230.5, "total_value_sell": 2671.5, "average_buy_price": 49.7, "average_sell_price": 41.1, "quantity": 0.0, "net_qty": 0.0, "fifo_avg_price": 0.0, "strike": "25950", "expiry_date": "2026-02-10", "type": "CE", "booked_pnl": -559.0}]
+2026-02-09 13:24:40,034 [INFO] live_manager.tasks.advanced_strategy_tasks: 🗂️ Task fe84b511-08a7-4983-8e7a-e59f83093ab9 saved for deployment 158
+INFO:celery.worker.strategy:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[fe84b511-08a7-4983-8e7a-e59f83093ab9] received
+2026-02-09 13:24:40,035 [INFO] live_manager.tasks.advanced_strategy_tasks: 🚀 Scheduled new task fe84b511-08a7-4983-8e7a-e59f83093ab9 for deployment 158 with countdown=1s
+2026-02-09 13:24:40,035 [INFO] live_manager.tasks.advanced_strategy_tasks: ⏱️ Task latency for deployment 158: 0.5962s
+2026-02-09 13:24:40,035 [INFO] live_manager.tasks.advanced_strategy_tasks: 🔓 Lock released for deployment 158
+INFO:celery.app.trace:Task live_manager.tasks.advanced_strategy_tasks.process_advanced_deployment[b68b6521-a184-4db1-b4d9-86604d9e23d5] succeeded in 0.5980500589939766s: '✅ Live Deployment 158 processed in 0.5962s and rescheduled (task fe84b511-08a7-4983-8e7a-e59f83093ab9).'
+2026-02-09 13:24:40,800 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔒 Attempting to acquire lock for deployment 159
+2026-02-09 13:24:40,800 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔒 Attempting to acquire lock for deployment 154
+2026-02-09 13:24:40,800 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:159
+2026-02-09 13:24:40,800 [DEBUG] live_manager.tasks.advanced_strategy_tasks: 🔁 Lock TTL refreshed for lock:deployment:154
+2026-02-09 13:24:40,801 [INFO] live_manager: 📊 Processing Live Deployment 159 at latest (Stage: condition_checking)
+2026-02-09 13:24:40,801 [INFO] live_manager: 🔍 Evaluating conditions for Deployment 159 at latest
+2026-02-09 13:24:40,801 [INFO] live_manager: 🔹 Processing Set 1
+2026-02-09 13:24:40,801 [INFO] live_manager: 📊 Processing Live Deployment 154 at latest (Stage: condition_checking)
+2026-02-09 13:24:40,801 [INFO] live_manager: 🔍 Evaluating conditions for Deployment 154 at latest
+2026-02-09 13:24:40,801 [INFO] live_manager: 🔹 Processing Set 1
+WARNING:celery.redirected://// get_runtime hit:orb_set
+WARNING:celery.redirected://// get_runtime hit:orb_set
+WARNING:celery.redirected:💾 REDIS cache written for _var_19bb734a (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_201efb72 (TTL 1s)
+2026-02-09 13:24:40,803 [DEBUG] advance_engine: tt_Number received: 0
+2026-02-09 13:24:40,803 [DEBUG] advance_engine: tt_Number received: 0
+WARNING:celery.redirected:💾 REDIS cache written for _var_d436ce1d (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_d436ce1d (TTL 1s)
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,809 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:1
+2026-02-09 13:24:40,809 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:1
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,810 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:40,810 [INFO] live_manager: No Entry Required for Set 1.
+2026-02-09 13:24:40,810 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+2026-02-09 13:24:40,810 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 1.
+2026-02-09 13:24:40,812 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:1
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:40,813 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,813 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+2026-02-09 13:24:40,813 [INFO] live_manager: 🔹 Processing Set 2
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_19bb734a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,815 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:1
+2026-02-09 13:24:40,816 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,817 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:40,817 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+2026-02-09 13:24:40,818 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,818 [INFO] live_manager: ❌ No Open Positions for Set 1. Skipping Repairs & Exits.
+2026-02-09 13:24:40,818 [INFO] live_manager: 🔹 Processing Set 2
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_201efb72
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,821 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,823 [INFO] live_manager: No Entry Required for Set 2.
+2026-02-09 13:24:40,823 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 2.
+2026-02-09 13:24:40,823 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:2
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:40,824 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,824 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:40,824 [INFO] live_manager: 🔹 Processing Set 3
+2026-02-09 13:24:40,825 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:2
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_19bb734a
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,825 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,825 [INFO] live_manager: ❌ No Open Positions for Set 2. Skipping Repairs & Exits.
+2026-02-09 13:24:40,826 [INFO] live_manager: 🔹 Processing Set 3
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_201efb72
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,827 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:3
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:40,828 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:3
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,828 [INFO] live_manager: No Entry Required for Set 3.
+2026-02-09 13:24:40,828 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 3.
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,828 [INFO] live_manager: No Entry Required for Set 3.
+2026-02-09 13:24:40,829 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 3.
+2026-02-09 13:24:40,830 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:3
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:40,831 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:3
+WARNING:celery.redirected:matrix_data: []
+2026-02-09 13:24:40,831 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,831 [INFO] live_manager: ❌ No Open Positions for Set 3. Skipping Repairs & Exits.
+2026-02-09 13:24:40,831 [INFO] live_manager: 🔹 Processing Set 4
+2026-02-09 13:24:40,832 [INFO] live_manager: position_matrix in process repair:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,832 [INFO] live_manager: ❌ No Open Positions for Set 3. Skipping Repairs & Exits.
+2026-02-09 13:24:40,832 [INFO] live_manager: 🔹 Processing Set 4
+WARNING:celery.redirected://// get_runtime hit:seasonEntryCount
+WARNING:celery.redirected://// get_runtime hit:seasonEntryCount
+WARNING:celery.redirected:💾 REDIS cache written for _var_ff6a30ef (TTL 1s)
+WARNING:celery.redirected://// get_runtime hit:max_entries
+WARNING:celery.redirected:💾 REDIS cache written for _var_f51e9284 (TTL 1s)
+WARNING:celery.redirected://// get_runtime hit:max_entries
+WARNING:celery.redirected:💾 REDIS cache written for _var_093d209a (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_1f266966 (TTL 1s)
+2026-02-09 13:24:40,836 [WARNING] live_manager: ⚠️ No orders found for Deployment → deployment_orders:154:1:default
+2026-02-09 13:24:40,836 [WARNING] live_manager: ⚠️ No orders found for Deployment → deployment_orders:159:1:default
+WARNING:celery.redirected:💾 REDIS cache written for _var_441b5b6d (TTL 1s)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:💾 REDIS cache written for _var_157b673f (TTL 1s)
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_201efb72
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_d436ce1d
+WARNING:celery.redirected:📦 LOCAL cache hit for _var_19bb734a
+2026-02-09 13:24:40,837 [DEBUG] advance_engine: tt_Number received: 1
+2026-02-09 13:24:40,837 [DEBUG] advance_engine: tt_Number received: 1
+WARNING:celery.redirected:💾 REDIS cache written for _var_a288dace (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_a288dace (TTL 1s)
+2026-02-09 13:24:40,838 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+2026-02-09 13:24:40,838 [DEBUG] advance_engine: 🟢 Processed Underlyings: ['NIFTY']
+WARNING:celery.redirected:💾 REDIS cache written for _var_aa14f2e8 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_aa14f2e8 (TTL 1s)
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange             N
+exchange_type        C
+segment          NSEEQ
+symbol           NIFTY
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:tt_get_data: instruments_df: exchange             N
+exchange_type        C
+segment          NSEEQ
+symbol           NIFTY
+Name: NIFTY, dtype: object
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.006773 seconds
+WARNING:celery.redirected:⏱️ tt_get_data executed in 0.007071 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_ca64b7b2 (TTL 1s)
+WARNING:celery.redirected:⏱️ _extract_ohlcv executed in 0.000069 seconds
+WARNING:celery.redirected:💾 REDIS cache written for _var_ca64b7b2 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_3605548b (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_3605548b
+WARNING:celery.redirected:💾 REDIS cache written for _var_4f66d549 (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_4f66d549
+WARNING:celery.redirected://// get_runtime hit:orb_high
+WARNING:celery.redirected://// get_runtime hit:orb_high
+WARNING:celery.redirected:💾 REDIS cache written for _var_e3a1bcd6 (TTL 1s)
+WARNING:celery.redirected:💾 REDIS cache written for _var_75925fbd (TTL 1s)
+WARNING:celery.redirected:🌐 REDIS cache hit for _var_033d498d
+WARNING:celery.redirected:💾 REDIS cache written for _var_033d498d (TTL 1s)
+WARNING:celery.redirected:satisfied_matrix: False
+WARNING:celery.redirected:satisfied_matrix: False
+2026-02-09 13:24:40,850 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:159:1:4
+2026-02-09 13:24:40,850 [WARNING] live_manager: ⚠️ No orders found for Position Matrix → position_matrix:154:1:4
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:matrix_data: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+WARNING:celery.redirected:position_matrix in process entry:Empty DataFrame
+Columns: [Open Position]
+Index: []
+2026-02-09 13:24:40,851 [INFO] live_manager: No Entry Required for Set 4.
+2026-02-09 13:24:40,851 [INFO] live_manager: No Entry Required for Set 4.
+^C2026-02-09 13:24:40,851 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 4.
+2026-02-09 13:24:40,851 [INFO] live_manager: 🟢 Processing Repairs & Exits for Set 4.
