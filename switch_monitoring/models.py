@@ -18,7 +18,9 @@ class NetworkDevice(models.Model):
         ('server', 'Server'),
         ('ap', 'Access Point'),
         ('firewall', 'Firewall'),
+        ('ipqam', 'IpQam'),
         ('other', 'Other'),
+        
     ]
     
     STATUS_CHOICES = [
